@@ -1417,24 +1417,56 @@
   font-size: 9px;
 }
 
-.whatsapp-float {
+.social-float {
   position: fixed;
   z-index: 15;
   right: 21px;
   bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.social-float__link {
   display: grid;
   width: 55px;
   height: 55px;
   place-items: center;
   border-radius: 50%;
-  color: #fff;
-  background: #1faa62;
+  color: #142b43;
+  background: #fff;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-  transition: transform 180ms ease;
+  transition: transform 180ms ease, opacity 180ms ease;
 }
 
-.whatsapp-float:hover {
+.social-float__link:hover {
   transform: translateY(-3px) scale(1.03);
+}
+
+.social-float__link--whatsapp {
+  color: #00c853;
+}
+
+.social-float__link--instagram {
+  color: #e4405f;
+}
+
+.social-float__link--twitter {
+  color: #111;
+}
+
+.social-float__link--facebook {
+  color: #1877f2;
+}
+
+.social-float__link--gmail {
+  color: #102746;
+  background: #d4f45c;
+}
+
+.social-float__link--unconfigured {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 .mobile-quick-links {
@@ -1850,9 +1882,13 @@
     gap: 6px;
   }
 
-  .whatsapp-float {
+  .social-float {
     right: 15px;
     bottom: 74px;
+    gap: 10px;
+  }
+
+  .social-float__link {
     width: 48px;
     height: 48px;
   }
