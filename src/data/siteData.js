@@ -2,11 +2,11 @@ const businessPhone = import.meta.env.VITE_BUSINESS_PHONE?.replace(/[^\d+]/g, ''
 const phoneDisplay = import.meta.env.VITE_PHONE_DISPLAY
 const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, '')
 const officeAddress = import.meta.env.VITE_OFFICE_ADDRESS
+const gmailAddress = import.meta.env.VITE_CONTACT_GMAIL?.trim()
 const contactLinks = {
   instagram: import.meta.env.VITE_CONTACT_INSTAGRAM_URL?.trim(),
   twitter: import.meta.env.VITE_CONTACT_TWITTER_URL?.trim(),
   facebook: import.meta.env.VITE_CONTACT_FACEBOOK_URL?.trim(),
-  gmail: import.meta.env.VITE_CONTACT_GMAIL_URL?.trim(),
 }
 
 if (!/^\+\d{8,15}$/.test(businessPhone ?? '')) {
@@ -27,6 +27,7 @@ export const business = {
   phoneDisplay,
   whatsappNumber,
   address: officeAddress,
+  gmail: gmailAddress,
   contactLinks,
   city: 'Lucknow, Uttar Pradesh',
   serviceArea: 'Lucknow and nearby cities',

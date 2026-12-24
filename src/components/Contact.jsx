@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { business, projectTypes } from '../data/siteData.js'
 import SectionHeading from './SectionHeading.jsx'
 
@@ -50,6 +50,15 @@ function Contact() {
                 <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
               </div>
             </div>
+            {business.gmail && (
+              <div className="contact-detail">
+                <span className="icon-tile"><Mail size={20} aria-hidden="true" /></span>
+                <div>
+                  <strong>Gmail</strong>
+                  <span>{business.gmail}</span>
+                </div>
+              </div>
+            )}
             <div className="contact-detail">
               <span className="icon-tile"><MapPin size={20} aria-hidden="true" /></span>
               <div>

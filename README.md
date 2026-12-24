@@ -12,7 +12,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Open the local URL printed by Vite. The `.env` file contains business contact settings and is intentionally excluded from Git. Edit it locally if the phone number or office address changes.
+Open the local URL printed by Vite. The `.env` file contains business contact settings and is intentionally excluded from Git. Edit it locally if the phone number, Gmail address, or office address changes. Set `VITE_CONTACT_GMAIL` to the Gmail address shown in the contact section; the Gmail icon links to the enquiry form.
 
 ## Production build
 

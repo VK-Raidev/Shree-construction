@@ -70,6 +70,7 @@ function Footer() {
               <h2>Contact</h2>
               <div className="footer-links">
                 <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
+                {business.gmail && <span>{business.gmail}</span>}
                 <span>{business.address}</span>
                 <a
                   href={`https://wa.me/${business.whatsappNumber}?text=${whatsappMessage}`}
@@ -100,8 +101,10 @@ function Footer() {
       </div>
       <div className="social-float" role="group" aria-label="Contact us">
         {contactChannels.map(({ label, key, Icon, opensNewTab }) => {
-          const href = business.contactLinks[key]
-            || (key === 'whatsapp'
+          const href = key === 'gmail'
+            ? '#enquiry'
+            : business.contactLinks[key]
+              || (key === 'whatsapp'
               ? `https://wa.me/${business.whatsappNumber}?text=${whatsappMessage}`
               : undefined)
           const className = `social-float__link social-float__link--${key}${href ? '' : ' social-float__link--unconfigured'}`
